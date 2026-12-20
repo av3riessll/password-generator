@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>av3rirandom.passwords</title>
+<style>
+  :root {
+    --bg-1: #1a1a2e; --bg-2: #0f0f1a; --bg-3: #08080f;
+    --card-bg: rgba(22, 22, 42, 0.55);
+    --card-border: rgba(124, 77, 255, 0.28);
+    --text: #e8e8f0; --text-dim: #8a8aa8; --text-soft: #c8c8e0;
+    --accent-1: #a78bfa; --accent-2: #7c4dff; --accent-3: #4dd4ff;
+    --field-bg: rgba(12, 12, 22, 0.55);
+    --field-border: rgba(124, 77, 255, 0.3);
+    --item-bg: rgba(255, 255, 255, 0.04);
+    --item-border: rgba(255, 255, 255, 0.08);
+    --shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    --glow: rgba(124, 77, 255, 0.08);
+    --blob-opacity: 0.55;
+    --glass-hi: rgba(255, 255, 255, 0.06);
+    --glass-lo: rgba(255, 255, 255, 0.01);
+    --badge-bg: rgba(255, 107, 107, 0.16);
+    --badge-border: rgba(255, 107, 107, 0.45);
+    --badge-text: #ff8a8a;
+    --blob-1: #7c4dff; --blob-2: #4dd4ff; --blob-3: #ff6b9d;
+    --logo-1: #a78bfa; --logo-2: #4dd4ff; --logo-3: #ff6b9d; --logo-4: #ffd166;
+    --ch-upper: #a78bfa; --ch-lower: #66d9ef; --ch-num: #ffd166; --ch-sym: #ff6b9d;
+  }
+  [data-theme="light"] {
+    --bg-1: #f4f2fb; --bg-2: #eae6f7; --bg-3: #ffffff;
+    --card-bg: rgba(255, 255, 255, 0.6);
+    --card-border: rgba(124, 77, 255, 0.22);
+    --text: #2a2140; --text-dim: #7a7396; --text-soft: #4a4266;
+    --accent-1: #7c4dff; --accent-2: #5b2ee0; --accent-3: #0095cc;
+    --field-bg: rgba(255, 255, 255, 0.7);
+    --field-border: rgba(124, 77, 255, 0.28);
+    --item-bg: rgba(124, 77, 255, 0.05);
+    --item-border: rgba(124, 77, 255, 0.14);
+    --shadow: 0 20px 50px rgba(124, 77, 255, 0.12);
+    --glow: rgba(124, 77, 255, 0.06);
+    --blob-opacity: 0.35;
+    --glass-hi: rgba(255, 255, 255, 0.55);
+    --glass-lo: rgba(255, 255, 255, 0.15);
+    --badge-bg: rgba(224, 69, 123, 0.12);
+    --badge-border: rgba(224, 69, 123, 0.45);
+    --badge-text: #c02a5c;
+    --blob-1: #b39dff; --blob-2: #7fd6ff; --blob-3: #ff9ac2;
+    --logo-1: #7c4dff; --logo-2: #0095cc; --logo-3: #e0457b; --logo-4: #d98e00;
+    --ch-upper: #7c4dff; --ch-lower: #0095cc; --ch-num: #d98e00; --ch-sym: #e0457b;
+  }
+  [data-theme="matrix"] {
+    --bg-1: #0a1a0f; --bg-2: #05100a; --bg-3: #020604;
+    --card-bg: rgba(6, 26, 14, 0.55);
+    --card-border: rgba(0, 255, 140, 0.3);
+    --text: #d8ffe8; --text-dim: #6fae8a; --text-soft: #a8e8c4;
+    --accent-1: #3dff9e; --accent-2: #00d97e; --accent-3: #8dffcf;
+    --field-bg: rgba(2, 14, 8, 0.6);
+    --field-border: rgba(0, 255, 140, 0.35);
+    --item-bg: rgba(0, 255, 140, 0.05);
+    --item-border: rgba(0, 255, 140, 0.14);
+    --shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+    --glow: rgba(0, 255, 140, 0.1);
+    --blob-opacity: 0.5;
+    --glass-hi: rgba(0, 255, 140, 0.1);
+    --glass-lo: rgba(0, 255, 140, 0.02);
+    --badge-bg: rgba(255, 107, 107, 0.16);
+    --badge-border: rgba(255, 107, 107, 0.45);
+    --badge-text: #ff8a8a;
+    --blob-1: #00ff8c; --blob-2: #00b36b; --blob-3: #7dffc4;
+    --logo-1: #3dff9e; --logo-2: #8dffcf; --logo-3: #00d97e; --logo-4: #d8ffe8;
+    --ch-upper: #3dff9e; --ch-lower: #8dffcf; --ch-num: #ffe066; --ch-sym: #ff8a8a;
+  }
+  [data-theme="sunset"] {
+    --bg-1: #2a1620; --bg-2: #180c14; --bg-3: #0c060a;
+    --card-bg: rgba(40, 20, 28, 0.55);
+    --card-border: rgba(255, 122, 89, 0.3);
+    --text: #ffe8dc; --text-dim: #b08a7a; --text-soft: #e8c4b0;
+    --accent-1: #ff9a6b; --accent-2: #ff5e7e; --accent-3: #ffd166;
+    --field-bg: rgba(16, 8, 12, 0.6);
+    --field-border: rgba(255, 122, 89, 0.35);
+    --item-bg: rgba(255, 122, 89, 0.05);
+    --item-border: rgba(255, 122, 89, 0.14);
+    --shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+    --glow: rgba(255, 94, 126, 0.1);
+    --blob-opacity: 0.5;
+    --glass-hi: rgba(255, 200, 160, 0.1);
+    --glass-lo: rgba(255, 200, 160, 0.02);
+    --badge-bg: rgba(255, 107, 107, 0.16);
+    --badge-border: rgba(255, 107, 107, 0.45);
+    --badge-text: #ff8a8a;
+    --blob-1: #ff5e7e; --blob-2: #ff9a6b; --blob-3: #ffd166;
+    --logo-1: #ff9a6b; --logo-2: #ffd166; --logo-3: #ff5e7e; --logo-4: #ffe8dc;
+    --ch-upper: #ff9a6b; --ch-lower: #ffd166; --ch-num: #ffe066; --ch-sym: #ff5e7e;
+  }
+  [data-theme="neon"] {
+    --bg-1: #120a2a; --bg-2: #0a0618; --bg-3: #04020a;
+    --card-bg: rgba(20, 10, 40, 0.55);
+    --card-border: rgba(255, 0, 200, 0.3);
+    --text: #f0e8ff; --text-dim: #9a8ac0; --text-soft: #d0c0f0;
+    --accent-1: #ff4dff; --accent-2: #00e5ff; --accent-3: #ffe600;
+    --field-bg: rgba(8, 4, 18, 0.6);
+    --field-border: rgba(255, 0, 200, 0.35);
+    --item-bg: rgba(255, 0, 200, 0.05);
+    --item-border: rgba(255, 0, 200, 0.14);
+    --shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+    --glow: rgba(255, 0, 200, 0.12);
+    --blob-opacity: 0.55;
+    --glass-hi: rgba(255, 0, 200, 0.1);
+    --glass-lo: rgba(255, 0, 200, 0.02);
+    --badge-bg: rgba(255, 107, 107, 0.16);
+    --badge-border: rgba(255, 107, 107, 0.45);
+    --badge-text: #ff8a8a;
+    --blob-1: #ff00c8; --blob-2: #00e5ff; --blob-3: #ffe600;
+    --logo-1: #ff4dff; --logo-2: #00e5ff; --logo-3: #ffe600; --logo-4: #ff4dff;
+    --ch-upper: #ff4dff; --ch-lower: #00e5ff; --ch-num: #ffe600; --ch-sym: #ff8a8a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+
+  * { scrollbar-width: thin; scrollbar-color: rgba(124, 77, 255, 0.55) transparent; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--accent-1), var(--accent-2)); border-radius: 999px; border: 2px solid transparent; background-clip: padding-box; transition: filter 0.2s; }
+  ::-webkit-scrollbar-thumb:hover { filter: brightness(1.25); }
+  ::-webkit-scrollbar-button { display: none !important; width: 0 !important; height: 0 !important; }
+  ::-webkit-scrollbar-corner { background: transparent; }
+  html::-webkit-scrollbar-button, body::-webkit-scrollbar-button { display: none !important; width: 0 !important; height: 0 !important; }
+
+  body {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 30% 20%, var(--bg-1) 0%, var(--bg-2) 60%, var(--bg-3) 100%);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--text); padding: 80px 20px 40px; overflow-x: hidden;
+    transition: background 0.6s ease, color 0.6s ease, padding 0.3s ease;
+  }
+  body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: radial-gradient(circle at 30% 20%, var(--bg-1) 0%, var(--bg-2) 60%, var(--bg-3) 100%); opacity: 0; transition: opacity 0.6s ease; pointer-events: none; }
+  body.theme-fading::before { opacity: 1; }
+
+  /* Матричный дождь */
+  #matrixCanvas {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    opacity: 0; transition: opacity 0.6s ease;
+  }
+  [data-theme="matrix"] #matrixCanvas { opacity: 1; }
+
+  .bg-blobs { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: var(--blob-opacity); will-change: transform; transition: opacity 0.6s ease, background 0.6s ease; }
+  .blob-1 { width: 520px; height: 520px; background: radial-gradient(circle, var(--blob-1) 0%, transparent 70%); top: -140px; left: -120px; animation: drift1 22s ease-in-out infinite alternate; }
+  .blob-2 { width: 460px; height: 460px; background: radial-gradient(circle, var(--blob-2) 0%, transparent 70%); bottom: -120px; right: -100px; animation: drift2 26s ease-in-out infinite alternate; }
+  .blob-3 { width: 380px; height: 380px; background: radial-gradient(circle, var(--blob-3) 0%, transparent 70%); top: 40%; left: 55%; animation: drift3 30s ease-in-out infinite alternate; }
+  @keyframes drift1 { 0% { transform: translate(0,0) scale(1);} 50% { transform: translate(120px,80px) scale(1.15);} 100% { transform: translate(40px,160px) scale(0.95);} }
+  @keyframes drift2 { 0% { transform: translate(0,0) scale(1);} 50% { transform: translate(-140px,-60px) scale(1.1);} 100% { transform: translate(-60px,-140px) scale(0.9);} }
+  @keyframes drift3 { 0% { transform: translate(0,0) scale(1);} 50% { transform: translate(-100px,90px) scale(1.2);} 100% { transform: translate(80px,-70px) scale(0.85);} }
+
+  .grain { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.028; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  [data-theme="light"] .grain { opacity: 0.02; }
+
+  .cursor-glow { position: fixed; width: 420px; height: 420px; border-radius: 50%; pointer-events: none; z-index: 2; background: radial-gradient(circle, color-mix(in srgb, var(--accent-2) 22%, transparent) 0%, transparent 65%); transform: translate(-50%, -50%); transition: opacity 0.3s; will-change: left, top; }
+  @media (hover: none) { .cursor-glow { display: none; } }
+
+  .logo { position: fixed; top: 20px; left: 28px; z-index: 10; font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; user-select: none; background: linear-gradient(90deg, var(--logo-1), var(--logo-2), var(--logo-3), var(--logo-4), var(--logo-1)); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: logoFlow 6s linear infinite; filter: drop-shadow(0 0 14px color-mix(in srgb, var(--accent-2) 50%, transparent)); transition: filter 0.6s ease; }
+  @keyframes logoFlow { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
+
+  .topbar { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 10; display: flex; gap: 8px; padding: 8px; background: var(--card-bg); -webkit-backdrop-filter: blur(26px) saturate(180%); backdrop-filter: blur(26px) saturate(180%); border: 1px solid var(--card-border); border-radius: 18px; box-shadow: var(--shadow), inset 0 1px 0 var(--glass-hi), inset 0 -1px 0 var(--glass-lo); transition: background 0.5s ease, border-color 0.5s ease; }
+  .icon-btn { width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--item-border); background: var(--item-bg); color: var(--text-soft); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 1.15rem; transition: all 0.2s; -webkit-backdrop-filter: blur(8px) saturate(160%); backdrop-filter: blur(8px) saturate(160%); }
+  .icon-btn:hover { background: color-mix(in srgb, var(--accent-2) 16%, transparent); border-color: color-mix(in srgb, var(--accent-2) 45%, transparent); transform: translateY(-2px); }
+  .icon-btn.active { background: color-mix(in srgb, var(--accent-2) 22%, transparent); border-color: var(--accent-2); color: var(--accent-1); }
+
+  .card { position: relative; z-index: 3; width: 100%; max-width: 560px; background: var(--card-bg); -webkit-backdrop-filter: blur(30px) saturate(190%); backdrop-filter: blur(30px) saturate(190%); border: 1px solid var(--card-border); border-radius: 26px; padding: 34px 30px 30px; box-shadow: var(--shadow), 0 0 80px var(--glow), inset 0 1px 0 var(--glass-hi), inset 0 -1px 0 var(--glass-lo), inset 1px 0 0 var(--glass-hi), inset -1px 0 0 var(--glass-lo); transition: box-shadow 0.4s ease, border-color 0.4s ease, transform 0.15s ease, background 0.5s ease; animation: cardIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; transform-style: preserve-3d; will-change: transform; }
+  @keyframes cardIn { from { opacity: 0; transform: translateY(24px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  .card:hover { box-shadow: var(--shadow), 0 0 120px color-mix(in srgb, var(--accent-2) 25%, transparent), inset 0 1px 0 var(--glass-hi), inset 0 -1px 0 var(--glass-lo); }
+  .card.strong { border-color: color-mix(in srgb, var(--accent-1) 60%, transparent); box-shadow: var(--shadow), 0 0 90px color-mix(in srgb, var(--accent-2) 25%, transparent), inset 0 1px 0 var(--glass-hi), inset 0 -1px 0 var(--glass-lo); animation: cardIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both, strongPulse 3s ease-in-out infinite; }
+  @keyframes strongPulse { 0%, 100% { box-shadow: var(--shadow), 0 0 70px color-mix(in srgb, var(--accent-2) 18%, transparent), inset 0 1px 0 var(--glass-hi), inset 0 -1px 0 var(--glass-lo); } 50% { box-shadow: var(--shadow), 0 0 110px color-mix(in srgb, var(--accent-2) 34%, transparent), inset 0 1px 0 var(--glass-hi), inset 0 -1px 0 var(--glass-lo); } }
+
+  h1 { font-size: 1.45rem; font-weight: 700; text-align: center; margin-bottom: 6px; background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: var(--text-dim); margin-bottom: 20px; }
+
+  .onboarding { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; margin-bottom: 18px; background: color-mix(in srgb, var(--accent-2) 12%, transparent); border: 1px dashed color-mix(in srgb, var(--accent-2) 45%, transparent); border-radius: 12px; font-size: 0.82rem; line-height: 1.5; color: var(--text-soft); animation: onboardingIn 0.5s ease both; transition: opacity 0.4s ease, transform 0.4s ease, max-height 0.4s ease, margin 0.4s ease, padding 0.4s ease; max-height: 120px; overflow: hidden; }
+  .onboarding.hide { opacity: 0; transform: translateY(-6px); max-height: 0; margin-bottom: 0; padding-top: 0; padding-bottom: 0; border-width: 0; }
+  @keyframes onboardingIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+  .onboarding .ob-emoji { font-size: 1.1rem; flex-shrink: 0; }
+
+  .presets { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 22px; }
+  .preset { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--item-border); background: var(--item-bg); color: var(--text-soft); font-size: 0.78rem; cursor: pointer; transition: all 0.2s; white-space: nowrap; -webkit-backdrop-filter: blur(8px) saturate(160%); backdrop-filter: blur(8px) saturate(160%); }
+  .preset:hover { border-color: color-mix(in srgb, var(--accent-2) 50%, transparent); color: var(--accent-1); transform: translateY(-1px); }
+  .preset.active { background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); border-color: transparent; color: #fff; box-shadow: 0 6px 18px color-mix(in srgb, var(--accent-2) 35%, transparent); }
+  .preset.random-preset { border-style: dashed; color: var(--accent-1); }
+
+  .password-box { position: relative; background: var(--field-bg); -webkit-backdrop-filter: blur(14px) saturate(170%); backdrop-filter: blur(14px) saturate(170%); border: 1px solid var(--field-border); border-radius: 14px; padding: 18px 96px 18px 20px; margin-bottom: 12px; transition: border-color 0.2s, box-shadow 0.2s, background 0.5s ease; min-height: 62px; display: flex; align-items: center; box-shadow: inset 0 1px 0 var(--glass-hi); }
+  .password-box:focus-within { border-color: var(--accent-2); }
+  #password { width: 100%; background: transparent; border: none; outline: none; font-family: 'Consolas', 'Courier New', monospace; font-size: 1.15rem; letter-spacing: 0.5px; word-break: break-all; line-height: 1.5; color: var(--text); transition: color 0.2s; }
+  #password.placeholder { color: var(--text-dim); font-family: 'Segoe UI', system-ui, sans-serif; font-size: 0.95rem; font-style: italic; }
+  .ch-upper { color: var(--ch-upper); font-weight: 600; }
+  .ch-lower { color: var(--ch-lower); }
+  .ch-num { color: var(--ch-num); font-weight: 600; }
+  .ch-sym { color: var(--ch-sym); font-weight: 600; }
+  .masked { letter-spacing: 4px; }
+
+  .field-actions { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); display: flex; gap: 6px; }
+  .icon-inline { background: color-mix(in srgb, var(--accent-2) 15%, transparent); border: 1px solid color-mix(in srgb, var(--accent-2) 40%, transparent); border-radius: 10px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--accent-1); transition: all 0.2s; }
+  .icon-inline:hover { background: color-mix(in srgb, var(--accent-2) 30%, transparent); color: #fff; }
+  .icon-inline:active { transform: scale(0.92); }
+  .icon-inline svg { width: 17px; height: 17px; }
+  .icon-inline.active { background: color-mix(in srgb, var(--accent-2) 35%, transparent); color: #fff; }
+  .icon-inline:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  .post-gen { opacity: 0; transform: translateY(-6px); max-height: 0; overflow: hidden; transition: opacity 0.45s ease, transform 0.45s ease, max-height 0.45s ease, margin 0.45s ease; margin-bottom: 0; }
+  .post-gen.reveal { opacity: 1; transform: translateY(0); max-height: 40px; margin-bottom: 22px; }
+  .strength-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 0.75rem; color: var(--text-dim); gap: 8px; flex-wrap: wrap; }
+  .strength-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.3px; background: var(--badge-bg); border: 1px solid var(--badge-border); color: var(--badge-text); opacity: 0; transform: scale(0.8); transition: all 0.25s; }
+  .badge.show { opacity: 1; transform: scale(1); }
+  .lock-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin-left: 4px; font-size: 0.95rem; opacity: 0; transform: scale(0.4) rotate(-15deg); transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.68, -0.55, 0.27, 1.55); }
+  .lock-icon.show { opacity: 1; transform: scale(1) rotate(0deg); animation: lockPulse 2.2s ease-in-out infinite; }
+  @keyframes lockPulse { 0%, 100% { filter: drop-shadow(0 0 2px rgba(167, 139, 250, 0.4)); } 50% { filter: drop-shadow(0 0 8px rgba(167, 139, 250, 0.9)); } }
+  .strength-bar { height: 6px; background: rgba(128, 128, 160, 0.15); border-radius: 3px; overflow: hidden; margin-bottom: 22px; transform-origin: center; }
+  .strength-bar.bump { animation: barBump 0.45s cubic-bezier(0.68, -0.55, 0.27, 1.55); }
+  @keyframes barBump { 0% { transform: scaleY(1); } 35% { transform: scaleY(1.8); } 100% { transform: scaleY(1); } }
+  .strength-fill { height: 100%; width: 0%; border-radius: 3px; transition: width 0.35s ease, background 0.35s ease; }
+
+  .setting { margin-bottom: 18px; }
+  .setting-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .setting-header label { font-size: 0.88rem; color: var(--text-soft); }
+  .length-value { font-family: 'Consolas', monospace; font-size: 0.95rem; font-weight: 600; color: var(--accent-1); background: color-mix(in srgb, var(--accent-2) 15%, transparent); padding: 2px 12px; border-radius: 8px; min-width: 44px; text-align: center; }
+  input[type="range"] { -webkit-appearance: none; width: 100%; height: 6px; border-radius: 3px; background: rgba(128, 128, 160, 0.2); outline: none; }
+  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); cursor: pointer; box-shadow: 0 0 12px color-mix(in srgb, var(--accent-2) 60%, transparent); transition: transform 0.15s; }
+  input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+  input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); cursor: pointer; border: none; box-shadow: 0 0 12px color-mix(in srgb, var(--accent-2) 60%, transparent); }
+
+  .checkboxes { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 16px; }
+  .checkbox-item { display: flex; align-items: center; gap: 10px; padding: 11px 13px; background: var(--item-bg); border: 1px solid var(--item-border); border-radius: 12px; cursor: pointer; transition: all 0.2s; user-select: none; -webkit-backdrop-filter: blur(8px) saturate(160%); backdrop-filter: blur(8px) saturate(160%); }
+  .checkbox-item:hover { background: color-mix(in srgb, var(--accent-2) 8%, transparent); border-color: color-mix(in srgb, var(--accent-2) 30%, transparent); }
+  .checkbox-item input { display: none; }
+  .checkbox-box { width: 20px; height: 20px; border-radius: 6px; border: 2px solid color-mix(in srgb, var(--accent-2) 50%, transparent); display: flex; align-items: center; justify-content: center; transition: all 0.2s; flex-shrink: 0; }
+  .checkbox-box svg { width: 12px; height: 12px; opacity: 0; transform: scale(0.3) rotate(-20deg); transition: all 0.25s cubic-bezier(0.68, -0.55, 0.27, 1.55); color: #fff; }
+  .checkbox-item input:checked + .checkbox-box { background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); border-color: var(--accent-2); box-shadow: 0 0 12px color-mix(in srgb, var(--accent-2) 50%, transparent); animation: checkBounce 0.35s cubic-bezier(0.68, -0.55, 0.27, 1.55); }
+  .checkbox-item input:checked + .checkbox-box svg { opacity: 1; transform: scale(1) rotate(0deg); }
+  @keyframes checkBounce { 0% { transform: scale(1); } 40% { transform: scale(1.18); } 100% { transform: scale(1); } }
+  .checkbox-item span:last-child { font-size: 0.84rem; color: var(--text-soft); }
+
+  .phrase-settings { display: none; margin-bottom: 16px; padding: 14px; background: color-mix(in srgb, var(--accent-2) 8%, transparent); border: 1px solid color-mix(in srgb, var(--accent-2) 22%, transparent); border-radius: 12px; animation: onboardingIn 0.3s ease both; }
+  .phrase-settings.show { display: block; }
+  .phrase-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 0.84rem; color: var(--text-soft); }
+  .phrase-row:last-child { margin-bottom: 0; }
+  .sep-buttons { display: flex; gap: 6px; }
+  .sep-btn { width: 34px; height: 30px; border-radius: 8px; border: 1px solid var(--item-border); background: var(--item-bg); color: var(--text-soft); cursor: pointer; font-family: 'Consolas', monospace; font-size: 0.85rem; transition: all 0.2s; }
+  .sep-btn:hover { border-color: color-mix(in srgb, var(--accent-2) 45%, transparent); color: var(--accent-1); }
+  .sep-btn.active { background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); border-color: transparent; color: #fff; box-shadow: 0 4px 12px color-mix(in srgb, var(--accent-2) 35%, transparent); }
+
+  .extra-option { display: flex; align-items: center; gap: 10px; padding: 10px 14px; margin-bottom: 20px; background: var(--item-bg); border: 1px solid var(--item-border); border-radius: 12px; cursor: pointer; user-select: none; transition: all 0.2s; font-size: 0.84rem; color: var(--text-soft); -webkit-backdrop-filter: blur(8px) saturate(160%); backdrop-filter: blur(8px) saturate(160%); }
+  .extra-option:hover { border-color: color-mix(in srgb, var(--accent-2) 30%, transparent); }
+  .extra-option input { display: none; }
+  .switch { width: 38px; height: 22px; border-radius: 999px; background: rgba(128, 128, 160, 0.25); position: relative; transition: background 0.2s; flex-shrink: 0; }
+  .switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform 0.2s; }
+  .extra-option input:checked + .switch { background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); }
+  .extra-option input:checked + .switch::after { transform: translateX(16px); }
+
+  .actions { display: flex; gap: 10px; margin-bottom: 14px; }
+  .generate-btn { flex: 1; padding: 15px; border: none; border-radius: 14px; background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: #fff; font-size: 0.98rem; font-weight: 600; cursor: pointer; transition: all 0.2s; box-shadow: 0 8px 24px color-mix(in srgb, var(--accent-2) 35%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.25); }
+  .generate-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 32px color-mix(in srgb, var(--accent-2) 50%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.25); }
+  .generate-btn:active { transform: translateY(0); }
+  .secondary-btn { padding: 15px 18px; border-radius: 14px; border: 1px solid var(--item-border); background: var(--item-bg); color: var(--text-soft); font-size: 0.86rem; cursor: pointer; transition: all 0.2s; white-space: nowrap; -webkit-backdrop-filter: blur(10px) saturate(160%); backdrop-filter: blur(10px) saturate(160%); }
+  .secondary-btn:hover { border-color: color-mix(in srgb, var(--accent-2) 45%, transparent); color: var(--accent-1); }
+
+  .history-section { margin-top: 4px; border-top: 1px solid var(--item-border); padding-top: 16px; }
+  .history-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 0.8rem; color: var(--text-dim); }
+  .history-clear { background: none; border: none; color: var(--text-dim); cursor: pointer; font-size: 0.75rem; text-decoration: underline; transition: color 0.2s; }
+  .history-clear:hover { color: var(--accent-1); }
+  .history-list { display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; overflow-x: hidden; padding-right: 6px; }
+  .history-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 12px; background: var(--item-bg); border: 1px solid var(--item-border); border-radius: 9px; font-family: 'Consolas', monospace; font-size: 0.78rem; color: var(--text-soft); cursor: pointer; transition: all 0.2s; overflow: hidden; -webkit-backdrop-filter: blur(6px) saturate(160%); backdrop-filter: blur(6px) saturate(160%); animation: histIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .history-item:hover { border-color: color-mix(in srgb, var(--accent-2) 40%, transparent); background: color-mix(in srgb, var(--accent-2) 8%, transparent); }
+  @keyframes histIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+  .history-item .h-pass { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; }
+  .history-item .h-copy { color: var(--text-dim); font-size: 0.7rem; flex-shrink: 0; }
+  .history-empty { font-size: 0.78rem; color: var(--text-dim); text-align: center; padding: 8px; }
+
+  .modal-overlay { position: fixed; inset: 0; z-index: 100; background: rgba(5, 5, 12, 0.65); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
+  .modal-overlay.show { opacity: 1; pointer-events: all; }
+  .modal { width: 100%; max-width: 460px; background: var(--card-bg); -webkit-backdrop-filter: blur(30px) saturate(190%); backdrop-filter: blur(30px) saturate(190%); border: 1px solid var(--card-border); border-radius: 22px; padding: 26px 24px; box-shadow: var(--shadow), inset 0 1px 0 var(--glass-hi), inset 0 -1px 0 var(--glass-lo); transform: translateY(20px) scale(0.96); transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.5s ease; }
+  .modal-overlay.show .modal { transform: translateY(0) scale(1); }
+  .modal h2 { font-size: 1.1rem; margin-bottom: 16px; text-align: center; color: var(--text); }
+  .modal input { width: 100%; padding: 13px 15px; border-radius: 12px; border: 1px solid var(--field-border); background: var(--field-bg); color: var(--text); font-family: 'Consolas', monospace; font-size: 0.95rem; outline: none; margin-bottom: 16px; transition: border-color 0.2s; }
+  .modal input:focus { border-color: var(--accent-2); }
+  .check-result { font-size: 0.85rem; line-height: 1.65; margin-bottom: 16px; min-height: 96px; color: var(--text-soft); }
+  .check-result strong { color: var(--accent-1); }
+  .crack-time { display: inline-block; margin-top: 6px; padding: 4px 10px; border-radius: 8px; background: color-mix(in srgb, var(--accent-2) 15%, transparent); border: 1px solid color-mix(in srgb, var(--accent-2) 30%, transparent); color: var(--accent-1); font-weight: 600; font-size: 0.82rem; }
+  .crack-time.danger { background: rgba(255, 107, 107, 0.14); border-color: rgba(255, 107, 107, 0.45); color: #ff8a8a; }
+  .hibp-line { display: inline-block; margin-top: 6px; padding: 4px 10px; border-radius: 8px; background: rgba(77, 212, 255, 0.12); border: 1px solid rgba(77, 212, 255, 0.4); color: #66d9ef; font-weight: 600; font-size: 0.82rem; }
+  .hibp-line.danger { background: rgba(255, 107, 107, 0.14); border-color: rgba(255, 107, 107, 0.45); color: #ff8a8a; }
+  .hibp-line.checking { opacity: 0.7; }
+  .modal-actions { display: flex; gap: 10px; }
+  .modal-actions button { flex: 1; padding: 12px; border-radius: 12px; border: none; cursor: pointer; font-size: 0.88rem; font-weight: 600; transition: all 0.2s; }
+  .btn-primary { background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: #fff; }
+  .btn-primary:hover { transform: translateY(-1px); }
+  .btn-ghost { background: var(--item-bg); border: 1px solid var(--item-border) !important; color: var(--text-soft); }
+  .btn-ghost:hover { color: var(--accent-1); }
+
+  .qr-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .qr-box { background: #fff; padding: 14px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); min-width: 220px; min-height: 220px; display: flex; align-items: center; justify-content: center; }
+  .qr-box img { display: block; width: 220px; height: 220px; border-radius: 8px; }
+  .qr-caption { font-size: 0.78rem; color: var(--text-dim); text-align: center; line-height: 1.5; }
+  .qr-pass { font-family: 'Consolas', monospace; font-size: 0.8rem; color: var(--accent-1); word-break: break-all; text-align: center; background: var(--item-bg); padding: 8px 12px; border-radius: 10px; border: 1px solid var(--item-border); }
+
+  .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(80px); background: color-mix(in srgb, var(--accent-2) 95%, #000); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: #fff; padding: 12px 24px; border-radius: 12px; font-size: 0.9rem; font-weight: 500; box-shadow: 0 8px 24px color-mix(in srgb, var(--accent-2) 40%, transparent); opacity: 0; transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55); pointer-events: none; display: flex; align-items: center; gap: 8px; z-index: 200; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast svg { width: 16px; height: 16px; }
+
+  .confetti-container { position: fixed; inset: 0; pointer-events: none; z-index: 150; overflow: hidden; }
+  .confetti-piece { position: absolute; width: 8px; height: 8px; border-radius: 2px; opacity: 0; animation: confettiFly 0.9s ease-out forwards; }
+  @keyframes confettiFly { 0% { opacity: 1; transform: translate(0,0) scale(1) rotate(0deg);} 100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0.4) rotate(var(--rot)); } }
+  .flash { position: fixed; border-radius: 50%; pointer-events: none; z-index: 140; background: radial-gradient(circle, color-mix(in srgb, var(--accent-1) 90%, transparent) 0%, transparent 70%); animation: flashOut 0.5s ease-out forwards; }
+  @keyframes flashOut { 0% { width: 0; height: 0; opacity: 0.9; } 100% { width: 160px; height: 160px; opacity: 0; margin-left: -80px; margin-top: -80px; } }
+
+  @media (min-width: 561px) and (max-width: 900px) {
+    body { padding: 90px 24px 40px; }
+    .card { max-width: 600px; padding: 32px 28px 26px; }
+    .logo { font-size: 1.55rem; left: 22px; top: 18px; }
+    .checkboxes { grid-template-columns: 1fr 1fr; }
+    .actions { flex-wrap: wrap; }
+    .qr-box img { width: 200px; height: 200px; }
+  }
+
+  @media (max-width: 560px) {
+    body { padding: 90px 14px 30px; }
+    .card { padding: 26px 18px 22px; border-radius: 20px; }
+    .logo { font-size: 1.25rem; left: 16px; top: 18px; }
+    .topbar { top: 62px; padding: 6px; }
+    .icon-btn { width: 38px; height: 38px; font-size: 1rem; }
+    .checkboxes { grid-template-columns: 1fr; }
+    .actions { flex-direction: column; }
+    .preset { font-size: 0.72rem; padding: 7px 11px; }
+    .password-box { padding: 18px 84px 18px 16px; }
+    .qr-box img { width: 180px; height: 180px; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="matrixCanvas"></canvas>
+
+<div class="bg-blobs">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+</div>
+<div class="grain"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<div class="logo">av3rirandom.passwords</div>
+
+<div class="topbar">
+  <button class="icon-btn" id="themeBtn" title="Сменить тему (клик — следующая, T)">🌙</button>
+  <button class="icon-btn" id="soundBtn" title="Звук вкл/выкл">🔊</button>
+</div>
+
+<div class="card" id="card">
+  <h1>Генератор паролей</h1>
+  <p class="subtitle">Надёжный пароль за секунду</p>
+
+  <div class="onboarding" id="onboarding">
+    <span class="ob-emoji">👋</span>
+    <span>Выбери, какие символы использовать (или жми пресет), и нажми <b>«Сгенерировать пароль»</b>. Пока ничего не выбрано — пароль не создаётся.</span>
+  </div>
+
+  <div class="presets" id="presets">
+    <button class="preset" data-preset="max">Максимальная защита</button>
+    <button class="preset" data-preset="easy">Запомнить легко</button>
+    <button class="preset" data-preset="pin">ПИН-код</button>
+    <button class="preset" data-preset="wifi">Для Wi-Fi</button>
+    <button class="preset" data-preset="phrase">Парольная фраза</button>
+    <button class="preset random-preset" id="randomPresetBtn">🎲 Случайный пресет</button>
+  </div>
+
+  <div class="password-box">
+    <div id="password" class="placeholder" role="textbox" aria-readonly="true">Здесь появится пароль...</div>
+    <div class="field-actions">
+      <button class="icon-inline" id="eyeBtn" title="Скрыть/показать (E)" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+      </button>
+      <button class="icon-inline" id="qrBtn" title="QR-код (Q)" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><path d="M14 14h3v3h-3zM20 14v3h-3M14 20h3M20 20h.01"></path></svg>
+      </button>
+      <button class="icon-inline" id="copyBtn" title="Скопировать (C)" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="post-gen" id="postGen">
+    <div class="strength-row">
+      <div class="strength-left">
+        <span id="strengthLabel">—</span>
+        <span class="lock-icon" id="lockIcon">🔒</span>
+        <span class="badge" id="dictBadge">словарный</span>
+        <span class="badge" id="pwnedBadge" style="display:none;">утёк</span>
+      </div>
+      <span id="entropyLabel">0 бит</span>
+    </div>
+    <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+  </div>
+
+  <div class="setting">
+    <div class="setting-header">
+      <label>Длина пароля</label>
+      <span class="length-value" id="lengthValue">16</span>
+    </div>
+    <input type="range" id="lengthSlider" min="4" max="64" value="16">
+  </div>
+
+  <div class="checkboxes">
+    <label class="checkbox-item">
+      <input type="checkbox" id="uppercase">
+      <span class="checkbox-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+      <span>ABC (заглавные)</span>
+    </label>
+    <label class="checkbox-item">
+      <input type="checkbox" id="lowercase">
+      <span class="checkbox-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+      <span>abc (строчные)</span>
+    </label>
+    <label class="checkbox-item">
+      <input type="checkbox" id="numbers">
+      <span class="checkbox-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+      <span>123 (цифры)</span>
+    </label>
+    <label class="checkbox-item">
+      <input type="checkbox" id="symbols">
+      <span class="checkbox-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+      <span>!@# (символы)</span>
+    </label>
+  </div>
+
+  <label class="extra-option">
+    <input type="checkbox" id="noSimilar">
+    <span class="switch"></span>
+    <span>Исключить похожие символы (l/1/I, O/0)</span>
+  </label>
+
+  <div class="phrase-settings" id="phraseSettings">
+    <div class="phrase-row">
+      <label>Количество слов</label>
+      <span class="length-value" id="wordCountValue">4</span>
+    </div>
+    <input type="range" id="wordCountSlider" min="3" max="6" value="4">
+    <div class="phrase-row" style="margin-top:10px;">
+      <label>Разделитель</label>
+      <div class="sep-buttons" id="sepButtons">
+        <button class="sep-btn active" data-sep="-">-</button>
+        <button class="sep-btn" data-sep="_">_</button>
+        <button class="sep-btn" data-sep=".">.</button>
+        <button class="sep-btn" data-sep=" ">␣</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="generate-btn" id="generateBtn">Сгенерировать пароль</button>
+    <button class="secondary-btn" id="checkOwnBtn" title="Проверить свой пароль">Проверить свой</button>
+  </div>
+
+  <div class="history-section">
+    <div class="history-header">
+      <span>История (последние 20)</span>
+      <button class="history-clear" id="historyClear">Очистить</button>
+    </div>
+    <div class="history-list" id="historyList">
+      <div class="history-empty">Пока пусто — сгенерируй пароль</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <h2>🛡️ Проверить свой пароль</h2>
+    <input type="text" id="ownPassword" placeholder="Вставьте пароль..." autocomplete="off">
+    <div class="check-result" id="checkResult">Введите пароль для оценки надёжности, времени до взлома и проверки утечек.</div>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="modalClose">Закрыть</button>
+      <button class="btn-primary" id="modalCheck">Проверить</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="qrOverlay">
+  <div class="modal">
+    <h2>📱 QR-код пароля</h2>
+    <div class="qr-wrap">
+      <div class="qr-box" id="qrBox"><img id="qrImg" alt="QR-код пароля"></div>
+      <div class="qr-pass" id="qrPass"></div>
+      <div class="qr-caption" id="qrCaption">QR содержит <b>Пароль: …</b> — камера покажет текст, скопируй его. Генерируется через api.qrserver.com.</div>
+    </div>
+    <div class="modal-actions" style="margin-top:16px;">
+      <button class="btn-ghost" id="qrClose">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+  <span id="toastText">Скопировано в буфер</span>
+</div>
+
+<div class="confetti-container" id="confettiContainer"></div>
+
+<script>
+  /* ==================== ДАННЫЕ ==================== */
+  const CHARS = {
+    uppercase: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+    lowercase: 'abcdefghijklmnopqrstuvwxyz',
+    numbers: '0123456789',
+    symbols: '!@#$%^&*()_+-=[]{}|;:,.<>?'
+  };
+  const SIMILAR = /[l1I|O0o]/g;
+  const WORDLIST = [
+    'kettle','fjord','violet','crimson','lantern','meadow','canyon','breeze','glacier','harbor',
+    'quartz','nebula','thunder','velvet','whisper','anchor','beacon','cobalt','drifter','ember',
+    'falcon','granite','horizon','ivory','jasmine','kernel','luminous','mirage','nomad','opal',
+    'prairie','quiver','ribbon','saffron','tundra','umbra','voyage','willow','xenon','yonder',
+    'zephyr','acorn','bramble','cipher','dune','eclipse','fathom','glimmer','hollow','iris'
+  ];
+  const THEMES = ['dark', 'light', 'matrix', 'sunset', 'neon'];
+  const THEME_ICONS = { dark: '🌙', light: '☀️', matrix: '🟩', sunset: '🌅', neon: '💜' };
+  const THEME_NAMES = { dark: 'Тёмная', light: 'Светлая', matrix: 'Матрица', sunset: 'Закат', neon: 'Неон' };
+
+  const PRESETS = {
+    max:    { length: 24, uppercase: true,  lowercase: true,  numbers: true,  symbols: true,  noSimilar: false, phrase: false },
+    easy:   { length: 16, uppercase: true,  lowercase: true,  numbers: true,  symbols: false, noSimilar: true,  phrase: false },
+    pin:    { length: 6,  uppercase: false, lowercase: false, numbers: true,  symbols: false, noSimilar: false, phrase: false },
+    wifi:   { length: 16, uppercase: true,  lowercase: true,  numbers: true,  symbols: true,  noSimilar: true,  phrase: false },
+    phrase: { length: 0,  uppercase: false, lowercase: true,  numbers: true,  symbols: false, noSimilar: true,  phrase: true  }
+  };
+
+  /* ==================== DOM ==================== */
+  const passwordEl = document.getElementById('password');
+  const lengthSlider = document.getElementById('lengthSlider');
+  const lengthValue = document.getElementById('lengthValue');
+  const generateBtn = document.getElementById('generateBtn');
+  const copyBtn = document.getElementById('copyBtn');
+  const eyeBtn = document.getElementById('eyeBtn');
+  const qrBtn = document.getElementById('qrBtn');
+  const toast = document.getElementById('toast');
+  const toastText = document.getElementById('toastText');
+  const strengthFill = document.getElementById('strengthFill');
+  const strengthLabel = document.getElementById('strengthLabel');
+  const lockIcon = document.getElementById('lockIcon');
+  const entropyLabel = document.getElementById('entropyLabel');
+  const dictBadge = document.getElementById('dictBadge');
+  const pwnedBadge = document.getElementById('pwnedBadge');
+  const postGen = document.getElementById('postGen');
+  const onboarding = document.getElementById('onboarding');
+  const card = document.getElementById('card');
+  const presetsEl = document.getElementById('presets');
+  const randomPresetBtn = document.getElementById('randomPresetBtn');
+  const noSimilar = document.getElementById('noSimilar');
+  const historyList = document.getElementById('historyList');
+  const historyClear = document.getElementById('historyClear');
+  const confettiContainer = document.getElementById('confettiContainer');
+  const cursorGlow = document.getElementById('cursorGlow');
+  const themeBtn = document.getElementById('themeBtn');
+  const soundBtn = document.getElementById('soundBtn');
+  const checkOwnBtn = document.getElementById('checkOwnBtn');
+  const modalOverlay = document.getElementById('modalOverlay');
+  const modalClose = document.getElementById('modalClose');
+  const modalCheck = document.getElementById('modalCheck');
+  const ownPassword = document.getElementById('ownPassword');
+  const checkResult = document.getElementById('checkResult');
+  const qrOverlay = document.getElementById('qrOverlay');
+  const qrImg = document.getElementById('qrImg');
+  const qrPass = document.getElementById('qrPass');
+  const qrCaption = document.getElementById('qrCaption');
+  const qrClose = document.getElementById('qrClose');
+  const phraseSettings = document.getElementById('phraseSettings');
+  const wordCountSlider = document.getElementById('wordCountSlider');
+  const wordCountValue = document.getElementById('wordCountValue');
+  const sepButtons = document.getElementById('sepButtons');
+  const matrixCanvas = document.getElementById('matrixCanvas');
+
+  const checkboxes = {
+    uppercase: document.getElementById('uppercase'),
+    lowercase: document.getElementById('lowercase'),
+    numbers: document.getElementById('numbers'),
+    symbols: document.getElementById('symbols')
+  };
+
+  /* ==================== СОСТОЯНИЕ ==================== */
+  let currentPassword = '';
+  let lastStrengthLevel = -1;
+  let history = [];
+  let soundOn = true;
+  let activePreset = null;
+  let scrambleInterval = null;
+  let masked = false;
+  let isPhraseMode = false;
+  let isWifiMode = false;
+  let entropyAnimFrame = null;
+  let displayedEntropy = 0;
+  let hasGeneratedOnce = false;
+  let phraseSep = '-';
+  let phraseWordCount = 4;
+  let themeIndex = 0;
+
+  /* ==================== ЗВУК ==================== */
+  let audioCtx = null;
+  function ensureAudio() { if (!audioCtx) { try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { audioCtx = null; } } }
+  function playClick(freq = 520, duration = 0.05, type = 'sine', vol = 0.08) {
+    if (!soundOn) return; ensureAudio(); if (!audioCtx) return;
+    const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
+    osc.type = type; osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + duration);
+  }
+  function playGenerateSound() { playClick(420, 0.04, 'triangle', 0.05); setTimeout(() => playClick(620, 0.06, 'triangle', 0.06), 40); }
+  function playCopySound() { playClick(880, 0.07, 'sine', 0.07); setTimeout(() => playClick(1180, 0.08, 'sine', 0.05), 60); }
+  function playTick() { playClick(1400 + Math.random() * 600, 0.012, 'square', 0.015); }
+
+  /* ==================== КУРСОР + TILT ==================== */
+  let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+  let glowX = mouseX, glowY = mouseY;
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX; mouseY = e.clientY;
+    const rect = card.getBoundingClientRect();
+    if (mouseX >= rect.left && mouseX <= rect.right && mouseY >= rect.top && mouseY <= rect.bottom) {
+      const cx = rect.left + rect.width / 2; const cy = rect.top + rect.height / 2;
+      const rx = ((mouseY - cy) / rect.height) * -5; const ry = ((mouseX - cx) / rect.width) * 5;
+      card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+    } else { card.style.transform = ''; }
+  });
+  document.addEventListener('mouseleave', () => { card.style.transform = ''; });
+  function animateCursor() {
+    glowX += (mouseX - glowX) * 0.12; glowY += (mouseY - glowY) * 0.12;
+    cursorGlow.style.left = glowX + 'px'; cursorGlow.style.top = glowY + 'px';
+    requestAnimationFrame(animateCursor);
+  }
+  if (window.matchMedia('(hover: hover)').matches) animateCursor();
+
+  /* ==================== МАТРИЧНЫЙ ДОЖДЬ ==================== */
+  (function initMatrix() {
+    const ctx = matrixCanvas.getContext('2d');
+    let cols = 0, drops = [], fontSize = 16, running = false, rafId = null;
+    const chars = 'ｱｲｳｴｵｶｷｸｹｺ0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    function resize() {
+      matrixCanvas.width = window.innerWidth;
+      matrixCanvas.height = window.innerHeight;
+      cols = Math.floor(matrixCanvas.width / fontSize);
+      drops = new Array(cols).fill(0).map(() => Math.random() * -50);
+    }
+    resize();
+    window.addEventListener('resize', () => { resize(); });
+    function tick() {
+      if (!running) return;
+      ctx.fillStyle = 'rgba(2, 6, 4, 0.12)';
+      ctx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+      ctx.font = fontSize + 'px monospace';
+      for (let i = 0; i < cols; i++) {
+        const ch = chars[Math.floor(Math.random() * chars.length)];
+        const x = i * fontSize;
+        const y = drops[i] * fontSize;
+        const bright = Math.random() > 0.85;
+        ctx.fillStyle = bright ? 'rgba(200,255,230,0.9)' : 'rgba(0,255,140,0.55)';
+        ctx.fillText(ch, x, y);
+        if (y > matrixCanvas.height && Math.random() > 0.975) drops[i] = 0;
+        drops[i] += 0.6;
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+    function start() {
+      if (running) return;
+      running = true;
+      ctx.fillStyle = 'rgba(2, 6, 4, 1)';
+      ctx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+      tick();
+    }
+    function stop() {
+      running = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    window.__matrixStart = start;
+    window.__matrixStop = stop;
+  })();
+
+  /* ==================== КРИПТОРАНДОМ ==================== */
+  function secureRandomInt(max) {
+    if (max <= 0) return 0;
+    const arr = new Uint32Array(1);
+    crypto.getRandomValues(arr);
+    return arr[0] % max;
+  }
+
+  /* ==================== ПОДСВЕТКА ==================== */
+  function colorize(password) {
+    if (masked) return `<span class="masked">${'•'.repeat(password.length)}</span>`;
+    let html = '';
+    for (const ch of password) {
+      if (/[A-Z]/.test(ch)) html += `<span class="ch-upper">${escapeHtml(ch)}</span>`;
+      else if (/[a-z]/.test(ch)) html += `<span class="ch-lower">${escapeHtml(ch)}</span>`;
+      else if (/[0-9]/.test(ch)) html += `<span class="ch-num">${escapeHtml(ch)}</span>`;
+      else html += `<span class="ch-sym">${escapeHtml(ch)}</span>`;
+    }
+    return html;
+  }
+  function escapeHtml(ch) {
+    if (ch === '<') return '&lt;';
+    if (ch === '>') return '&gt;';
+    if (ch === '&') return '&amp;';
+    return ch;
+  }
+
+  /* ==================== ГЕНЕРАЦИЯ ==================== */
+  function buildPool() {
+    let pool = '';
+    for (const key in checkboxes) {
+      if (checkboxes[key].checked) {
+        let chars = CHARS[key];
+        if (noSimilar.checked && key !== 'symbols') chars = chars.replace(SIMILAR, '');
+        pool += chars;
+      }
+    }
+    return pool;
+  }
+  function anyCategoryChecked() { return Object.values(checkboxes).some(cb => cb.checked); }
+
+  function generatePhrase() {
+    const words = [];
+    for (let i = 0; i < phraseWordCount; i++) words.push(WORDLIST[secureRandomInt(WORDLIST.length)]);
+    const num = secureRandomInt(90) + 10;
+    return words.join(phraseSep) + phraseSep + num;
+  }
+
+  function generateRaw() {
+    if (isPhraseMode) return generatePhrase();
+    if (!anyCategoryChecked()) return '';
+    const length = parseInt(lengthSlider.value);
+    let pool = buildPool();
+    if (!pool) return '';
+    const selected = Object.keys(checkboxes).filter(k => checkboxes[k].checked);
+    let pwd = '';
+    for (const key of selected) {
+      let chars = CHARS[key];
+      if (noSimilar.checked && key !== 'symbols') chars = chars.replace(SIMILAR, '');
+      if (!chars) continue;
+      pwd += chars[secureRandomInt(chars.length)];
+    }
+    for (let i = pwd.length; i < length; i++) pwd += pool[secureRandomInt(pool.length)];
+    const arr = pwd.split('');
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = secureRandomInt(i + 1);
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr.join('');
+  }
+
+  function renderPassword(pwd) {
+    currentPassword = pwd;
+    passwordEl.classList.remove('placeholder');
+    passwordEl.innerHTML = colorize(pwd);
+    updateStrength(pwd);
+    eyeBtn.disabled = false; qrBtn.disabled = false; copyBtn.disabled = false;
+    if (!hasGeneratedOnce) {
+      hasGeneratedOnce = true;
+      onboarding.classList.add('hide');
+      postGen.classList.add('reveal');
+    }
+  }
+
+  /* ==================== SCRAMBLE ==================== */
+  function scrambleTo(target) {
+    clearInterval(scrambleInterval);
+    const pool = buildPool() || 'abcdefghijklmnopqrstuvwxyz0123456789';
+    const totalFrames = 10;
+    let frame = 0;
+    const length = target.length;
+    passwordEl.classList.remove('placeholder');
+    scrambleInterval = setInterval(() => {
+      frame++;
+      const progress = frame / totalFrames;
+      let display = '';
+      for (let i = 0; i < length; i++) {
+        const revealAt = i / length;
+        if (progress > revealAt + 0.2) display += target[i];
+        else display += pool[secureRandomInt(pool.length)];
+      }
+      passwordEl.innerHTML = masked ? `<span class="masked">${'•'.repeat(display.length)}</span>` : colorize(display);
+      if (soundOn && frame % 2 === 0) playTick();
+      if (frame >= totalFrames) {
+        clearInterval(scrambleInterval);
+        scrambleInterval = null;
+        renderPassword(target);
+      }
+    }, 35);
+  }
+
+  function generatePassword(animate = true) {
+    if (!isPhraseMode && !anyCategoryChecked()) {
+      showToast('Выбери хотя бы одну категорию символов');
+      playClick(300, 0.08, 'sawtooth', 0.05);
+      return;
+    }
+    const pwd = generateRaw();
+    if (!pwd) { showToast('Не удалось сгенерировать пароль'); return; }
+    playGenerateSound();
+    if (animate) scrambleTo(pwd); else renderPassword(pwd);
+    addHistory(pwd);
+    checkPwned(pwd).then(count => {
+      pwnedBadge.style.display = (count > 0) ? 'inline-block' : 'none';
+    }).catch(() => { pwnedBadge.style.display = 'none'; });
+  }
+
+  /* ==================== НАДЁЖНОСТЬ + ЭНТРОПИЯ ==================== */
+  function calculateEntropy(pwd) {
+    if (!pwd) return 0;
+    let poolSize = 0;
+    if (/[a-z]/.test(pwd)) poolSize += 26;
+    if (/[A-Z]/.test(pwd)) poolSize += 26;
+    if (/[0-9]/.test(pwd)) poolSize += 10;
+    if (/[^a-zA-Z0-9]/.test(pwd)) poolSize += 24;
+    if (poolSize === 0) return 0;
+    return Math.round(pwd.length * Math.log2(poolSize));
+  }
+  function calculateStrength(pwd) {
+    if (!pwd) return 0;
+    const entropy = calculateEntropy(pwd);
+    let score = Math.min(100, Math.round((entropy / 100) * 100));
+    if (pwd.length >= 12) score = Math.min(100, score + 5);
+    return score;
+  }
+  function animateEntropyTo(target) {
+    cancelAnimationFrame(entropyAnimFrame);
+    const start = displayedEntropy;
+    const startTime = performance.now();
+    const duration = 450;
+    function step(now) {
+      const t = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      displayedEntropy = Math.round(start + (target - start) * eased);
+      entropyLabel.textContent = displayedEntropy + ' бит';
+      if (t < 1) entropyAnimFrame = requestAnimationFrame(step);
+    }
+    entropyAnimFrame = requestAnimationFrame(step);
+  }
+
+  /* ==================== ОЦЕНКА ВЗЛОМА ==================== */
+  function estimateBruteTime(entropyBits) { if (entropyBits <= 0) return 0; return Math.pow(2, entropyBits) / 1e12; }
+  function detectDictionary(pwd) {
+    const lower = pwd.toLowerCase();
+    const wordPatterns = [
+      /[a-z]{3,}[-_.][a-z]{3,}/i,
+      /[a-z]{3,}\d{2,}/i,
+      /^[A-Z][a-z]+\d+/,
+      /(.)\1{2,}/
+    ];
+    let hits = 0;
+    for (const re of wordPatterns) if (re.test(pwd)) hits++;
+    for (const w of WORDLIST) if (lower.includes(w)) hits++;
+    if (pwd.length < 8) hits += 2;
+    if (/^[a-z]+$/.test(pwd) || /^[0-9]+$/.test(pwd)) hits += 2;
+
+    if (/(19|20)\d{2}/.test(pwd)) hits += 2;
+    const common = ['admin','password','qwerty','letmein','welcome','user','login','root','test','dragon','monkey','iloveyou'];
+    for (const c of common) if (lower.includes(c)) hits += 3;
+    const names = ['ivan','ivanov','petr','peter','alex','sasha','dima','masha','misha','katya','yulia','olga','anna','sergey','andrey','vlad','vova','maxim','artem','kirill'];
+    for (const n of names) if (lower.includes(n)) hits += 2;
+    if (/\b\d{1,2}[.\-\/]\d{1,2}[.\-\/]\d{2,4}\b/.test(pwd)) hits += 2;
+    if (/\b(19|20)\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])\b/.test(pwd)) hits += 2;
+
+    return hits;
+  }
+  function estimateDictTime(pwd) {
+    const lower = pwd.toLowerCase();
+    const parts = lower.split(/[-_.\s]+/).filter(Boolean);
+    if (parts.length >= 2) { const wordCount = 50000; return Math.pow(wordCount, parts.length) / 1e8; }
+    if (/^[a-z]+\d+$/.test(lower)) { const wordCount = 50000; const numRange = Math.pow(10, (lower.match(/\d+/) || ['0'])[0].length); return (wordCount * numRange) / 1e8; }
+    if (/^\d+$/.test(lower)) return Math.pow(10, lower.length) / 1e12;
+    if (/^[a-z]+$/.test(lower)) return Math.pow(26, lower.length) / 1e10;
+    return null;
+  }
+  function formatTime(seconds) {
+    if (seconds <= 0 || seconds < 1) return 'мгновенно';
+    if (seconds < 60) return `${Math.round(seconds)} сек`;
+    const minutes = seconds / 60; if (minutes < 60) return `${Math.round(minutes)} мин`;
+    const hours = minutes / 60; if (hours < 24) return `${Math.round(hours)} ч`;
+    const days = hours / 24; if (days < 30) return `${Math.round(days)} дн`;
+    const months = days / 30; if (months < 12) return `${Math.round(months)} мес`;
+    const years = days / 365;
+    if (years < 1e3) return `${Math.round(years)} лет`;
+    if (years < 1e6) return `${(years / 1000).toFixed(1)} тыс. лет`;
+    if (years < 1e9) return `${(years / 1e6).toFixed(1)} млн лет`;
+    if (years < 1e12) return `${(years / 1e9).toFixed(1)} млрд лет`;
+    return 'практически невозможно';
+  }
+  function estimateCrackTime(pwd) {
+    const entropy = calculateEntropy(pwd);
+    const bruteSec = estimateBruteTime(entropy);
+    const dictSec = estimateDictTime(pwd);
+    const dictHits = detectDictionary(pwd);
+    let effective = bruteSec;
+    let attackLabel = 'перебор';
+    if (dictSec !== null && dictSec < bruteSec) { effective = dictSec; attackLabel = 'словарная атака'; }
+    const isDictionary = dictHits >= 2 || (dictSec !== null && dictSec < bruteSec);
+    return { seconds: effective, text: formatTime(effective), attackLabel, isDictionary, bruteSec, dictSec };
+  }
+
+  function updateStrength(pwd) {
+    const score = calculateStrength(pwd);
+    const entropy = calculateEntropy(pwd);
+    strengthFill.style.width = score + '%';
+    animateEntropyTo(entropy);
+    if (!pwd) {
+      strengthFill.style.background = 'transparent';
+      strengthLabel.textContent = '—';
+      strengthLabel.style.color = 'var(--text-dim)';
+      card.classList.remove('strong');
+      dictBadge.classList.remove('show');
+      lockIcon.classList.remove('show');
+      return;
+    }
+    const est = estimateCrackTime(pwd);
+    dictBadge.classList.toggle('show', est.isDictionary);
+
+    let level;
+    if (score < 35) level = 0;
+    else if (score < 65) level = 1;
+    else if (score < 85) level = 2;
+    else level = 3;
+
+    if (score < 35) { strengthFill.style.background = 'linear-gradient(90deg, #ff4d4d, #ff6b6b)'; strengthLabel.textContent = 'Слабый'; strengthLabel.style.color = '#ff6b6b'; card.classList.remove('strong'); }
+    else if (score < 65) { strengthFill.style.background = 'linear-gradient(90deg, #ffb84d, #ffd166)'; strengthLabel.textContent = 'Средний'; strengthLabel.style.color = '#ffd166'; card.classList.remove('strong'); }
+    else if (score < 85) { strengthFill.style.background = 'linear-gradient(90deg, #4dd4ff, #66a6ff)'; strengthLabel.textContent = 'Надёжный'; strengthLabel.style.color = '#66a6ff'; card.classList.remove('strong'); }
+    else { strengthFill.style.background = 'linear-gradient(90deg, var(--accent-1), var(--accent-2))'; strengthLabel.textContent = 'Отличный'; strengthLabel.style.color = 'var(--accent-1)'; card.classList.add('strong'); }
+
+    if (level !== lastStrengthLevel) {
+      lastStrengthLevel = level;
+      const bar = strengthFill.parentElement;
+      bar.classList.remove('bump');
+      void bar.offsetWidth;
+      bar.classList.add('bump');
+    }
+    lockIcon.classList.toggle('show', score >= 85);
+  }
+
+  /* ==================== HIBP ==================== */
+  async function sha1Hex(str) {
+    const enc = new TextEncoder().encode(str);
+    const buf = await crypto.subtle.digest('SHA-1', enc);
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+  }
+  async function checkPwned(password) {
+    if (!password) return 0;
+    try {
+      const hash = await sha1Hex(password);
+      const prefix = hash.slice(0, 5);
+      const suffix = hash.slice(5);
+      const res = await fetch(`https://api.pwnedpasswords.com/range/${prefix}`, { headers: { 'Add-Padding': 'true' } });
+      if (!res.ok) return 0;
+      const text = await res.text();
+      for (const line of text.split('\n')) {
+        const [suf, count] = line.trim().split(':');
+        if (suf === suffix) return parseInt(count, 10) || 0;
+      }
+      return 0;
+    } catch (e) { return -1; }
+  }
+
+  /* ==================== ИСТОРИЯ ==================== */
+  function loadHistory() {
+    try { const raw = sessionStorage.getItem('pw_history'); if (raw) history = JSON.parse(raw); } catch (e) { history = []; }
+    if (!Array.isArray(history)) history = [];
+    history = history.slice(0, 20);
+    renderHistory();
+  }
+  function saveHistory() { try { sessionStorage.setItem('pw_history', JSON.stringify(history)); } catch (e) {} }
+  function addHistory(pwd) {
+    if (!pwd) return;
+    history = history.filter(p => p !== pwd);
+    history.unshift(pwd);
+    if (history.length > 20) history.pop();
+    saveHistory();
+    renderHistory();
+  }
+  function renderHistory() {
+    if (history.length === 0) { historyList.innerHTML = '<div class="history-empty">Пока пусто — сгенерируй пароль</div>'; return; }
+    historyList.innerHTML = history.map((p, i) => `
+      <div class="history-item" data-index="${i}" title="Нажми, чтобы скопировать">
+        <span class="h-pass">${colorize(shorten(p))}</span>
+        <span class="h-copy">копировать</span>
+      </div>
+    `).join('');
+  }
+  function shorten(p) { return p.length > 28 ? p.slice(0, 26) + '…' : p; }
+
+  /* ==================== КОПИРОВАНИЕ ==================== */
+  let toastTimeout;
+  function showToast(text) { toastText.textContent = text; toast.classList.add('show'); clearTimeout(toastTimeout); toastTimeout = setTimeout(() => toast.classList.remove('show'), 2000); }
+  function spawnConfetti(x, y) {
+    const colors = ['var(--accent-1)', 'var(--accent-2)', 'var(--accent-3)', '#ff6b9d', '#ffd166'];
+    for (let i = 0; i < 22; i++) {
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      piece.style.left = x + 'px'; piece.style.top = y + 'px';
+      piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+      const angle = Math.random() * Math.PI * 2;
+      const dist = 40 + Math.random() * 90;
+      piece.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+      piece.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+      piece.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+      piece.style.animationDelay = (Math.random() * 0.1) + 's';
+      confettiContainer.appendChild(piece);
+      setTimeout(() => piece.remove(), 1100);
+    }
+  }
+  function spawnFlash(x, y) {
+    const flash = document.createElement('div');
+    flash.className = 'flash';
+    flash.style.left = x + 'px'; flash.style.top = y + 'px';
+    confettiContainer.appendChild(flash);
+    setTimeout(() => flash.remove(), 550);
+  }
+  async function copyToClipboard(text, x, y) {
+    if (!text) return;
+    try { await navigator.clipboard.writeText(text); }
+    catch (err) {
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta);
+      ta.select(); document.execCommand('copy'); ta.remove();
+    }
+    playCopySound(); showToast('Скопировано в буфер');
+    const rect = copyBtn.getBoundingClientRect();
+    const cx = x ?? rect.left + rect.width / 2;
+    const cy = y ?? rect.top + rect.height / 2;
+    spawnConfetti(cx, cy); spawnFlash(cx, cy);
+  }
+
+  /* ==================== ПРЕСЕТЫ ==================== */
+  function applyPreset(name) {
+    const p = PRESETS[name];
+    if (!p) return;
+    isPhraseMode = !!p.phrase;
+    isWifiMode = (name === 'wifi');
+    phraseSettings.classList.toggle('show', isPhraseMode);
+    if (p.length > 0) { lengthSlider.value = p.length; lengthValue.textContent = p.length; }
+    checkboxes.uppercase.checked = p.uppercase;
+    checkboxes.lowercase.checked = p.lowercase;
+    checkboxes.numbers.checked = p.numbers;
+    checkboxes.symbols.checked = p.symbols;
+    noSimilar.checked = p.noSimilar;
+    activePreset = name;
+    document.querySelectorAll('.preset').forEach(btn => btn.classList.toggle('active', btn.dataset.preset === name));
+    generatePassword();
+  }
+  function randomPreset() {
+    const names = Object.keys(PRESETS);
+    const pick = names[Math.floor(Math.random() * names.length)];
+    applyPreset(pick);
+    showToast('Случайный пресет: ' + pick);
+  }
+
+  /* ==================== ТЕМЫ ==================== */
+  function applyTheme(theme) {
+    document.body.classList.add('theme-fading');
+    setTimeout(() => {
+      document.documentElement.setAttribute('data-theme', theme);
+      if (theme === 'matrix') window.__matrixStart(); else window.__matrixStop();
+      setTimeout(() => document.body.classList.remove('theme-fading'), 50);
+    }, 250);
+    themeBtn.textContent = THEME_ICONS[theme] || '🌙';
+    themeBtn.title = 'Тема: ' + (THEME_NAMES[theme] || theme);
+  }
+  function cycleTheme() {
+    themeIndex = (themeIndex + 1) % THEMES.length;
+    applyTheme(THEMES[themeIndex]);
+    playClick(600, 0.05, 'sine', 0.05);
+  }
+
+  /* ==================== ПРОВЕРКА СВОЕГО ==================== */
+  function openModal() { modalOverlay.classList.add('show'); ownPassword.value = ''; checkResult.textContent = 'Введите пароль для оценки надёжности, времени до взлома и проверки утечек.'; setTimeout(() => ownPassword.focus(), 100); }
+  function closeModal() { modalOverlay.classList.remove('show'); }
+  async function checkOwnPassword() {
+    const pwd = ownPassword.value;
+    if (!pwd) { checkResult.textContent = 'Введите пароль.'; return; }
+    const score = calculateStrength(pwd);
+    const entropy = calculateEntropy(pwd);
+    const est = estimateCrackTime(pwd);
+    let verdict = '';
+    if (score < 35) verdict = '⚠️ <strong>Слабый</strong> — легко подобрать';
+    else if (score < 65) verdict = '🟡 <strong>Средний</strong> — можно лучше';
+    else if (score < 85) verdict = '🔵 <strong>Надёжный</strong>';
+    else verdict = '🟢 <strong>Отличный</strong> — молодец!';
+    const lengthNote = pwd.length < 8 ? '<br>• Слишком короткий (минимум 8–12)' : '';
+    const variety = [];
+    if (!/[a-z]/.test(pwd)) variety.push('строчные');
+    if (!/[A-Z]/.test(pwd)) variety.push('заглавные');
+    if (!/[0-9]/.test(pwd)) variety.push('цифры');
+    if (!/[^a-zA-Z0-9]/.test(pwd)) variety.push('символы');
+    const varietyNote = variety.length ? `<br>• Не хватает: ${variety.join(', ')}` : '';
+    const dangerClass = est.seconds < 86400 ? ' danger' : '';
+    const dictNote = est.isDictionary ? `<br><span class="crack-time danger">⚠️ Похоже на словарный пароль — подбирается по словарю</span>` : '';
+    checkResult.innerHTML = `
+      ${verdict}<br>
+      Энтропия: <strong>${entropy} бит</strong>${lengthNote}${varietyNote}${dictNote}<br>
+      <span class="crack-time${dangerClass}">⏱ Время до взлома (${est.attackLabel}): ${est.text}</span>
+      <br><span class="hibp-line checking" id="hibpLine">🔍 Проверяю утечки...</span>
+    `;
+    playClick(720, 0.06, 'sine', 0.06);
+    const hibpLine = document.getElementById('hibpLine');
+    const count = await checkPwned(pwd);
+    if (count === -1) { hibpLine.textContent = '⚠️ Не удалось проверить утечки (нет сети)'; hibpLine.classList.remove('checking'); }
+    else if (count > 0) { hibpLine.textContent = `🚨 Найден в утечках: ${count.toLocaleString('ru-RU')} раз`; hibpLine.classList.remove('checking'); hibpLine.classList.add('danger'); }
+    else { hibpLine.textContent = '✅ В известных утечках не найден'; hibpLine.classList.remove('checking'); }
+  }
+
+  /* ==================== QR-МОДАЛКА ==================== */
+    function openQR() {
+    if (!currentPassword) { showToast('Сначала сгенерируй пароль'); return; }
+    const payload = 'Пароль: ' + currentPassword;
+    qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(payload)}`;
+    qrPass.textContent = currentPassword;
+    qrCaption.innerHTML = 'QR содержит <b>Пароль: …</b> — камера покажет текст, скопируй его. Генерируется через api.qrserver.com.';
+    qrOverlay.classList.add('show');
+    playClick(760, 0.05, 'sine', 0.05);
+  }
+  function closeQR() { qrOverlay.classList.remove('show'); }
+
+  /* ==================== ГОРЯЧИЕ КЛАВИШИ ==================== */
+  function isTypingInInput(e) {
+    const el = e.target;
+    return el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable);
+  }
+  document.addEventListener('keydown', (e) => {
+    if (isTypingInInput(e)) { if (e.key === 'Escape') { closeModal(); closeQR(); } return; }
+    if (modalOverlay.classList.contains('show') || qrOverlay.classList.contains('show')) { if (e.key === 'Escape') { closeModal(); closeQR(); } return; }
+    switch (e.key.toLowerCase()) {
+      case ' ': e.preventDefault(); generatePassword(true); break;
+      case 'c': e.preventDefault(); if (currentPassword) copyToClipboard(currentPassword); break;
+      case 'h': e.preventDefault(); historyList.scrollIntoView({ behavior: 'smooth', block: 'center' }); break;
+      case 'e': e.preventDefault(); if (currentPassword) toggleMask(); break;
+      case 'q': e.preventDefault(); if (currentPassword) openQR(); break;
+      case 'r': e.preventDefault(); randomPreset(); break;
+      case 't': e.preventDefault(); cycleTheme(); break;
+    }
+  });
+  function toggleMask() {
+    masked = !masked;
+    eyeBtn.classList.toggle('active', masked);
+    if (currentPassword) passwordEl.innerHTML = colorize(currentPassword);
+    playClick(640, 0.04, 'sine', 0.04);
+  }
+
+  /* ==================== СОБЫТИЯ ==================== */
+  lengthSlider.addEventListener('input', () => {
+    lengthValue.textContent = lengthSlider.value;
+    if (!isPhraseMode) {
+      activePreset = null;
+      document.querySelectorAll('.preset').forEach(b => b.classList.remove('active'));
+      if (hasGeneratedOnce) generatePassword();
+    }
+  });
+  Object.values(checkboxes).forEach(cb => {
+    cb.addEventListener('change', () => {
+      if (isPhraseMode) { isPhraseMode = false; phraseSettings.classList.remove('show'); }
+      isWifiMode = false;
+      activePreset = null;
+      document.querySelectorAll('.preset').forEach(b => b.classList.remove('active'));
+      playClick(660, 0.03, 'sine', 0.04);
+      if (anyCategoryChecked() && hasGeneratedOnce) generatePassword();
+    });
+  });
+  noSimilar.addEventListener('change', () => {
+    if (isPhraseMode) { isPhraseMode = false; phraseSettings.classList.remove('show'); }
+    isWifiMode = false;
+    activePreset = null;
+    document.querySelectorAll('.preset').forEach(b => b.classList.remove('active'));
+    if (hasGeneratedOnce) generatePassword();
+  });
+
+  generateBtn.addEventListener('click', () => generatePassword(true));
+  copyBtn.addEventListener('click', () => copyToClipboard(currentPassword));
+  eyeBtn.addEventListener('click', toggleMask);
+  qrBtn.addEventListener('click', openQR);
+  randomPresetBtn.addEventListener('click', (e) => { e.stopPropagation(); randomPreset(); });
+
+  presetsEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('.preset');
+    if (!btn || btn.id === 'randomPresetBtn') return;
+    applyPreset(btn.dataset.preset);
+  });
+
+  historyList.addEventListener('click', (e) => {
+    const item = e.target.closest('.history-item');
+    if (!item) return;
+    const idx = parseInt(item.dataset.index);
+    const pwd = history[idx];
+    if (pwd) { const rect = item.getBoundingClientRect(); copyToClipboard(pwd, rect.left + rect.width / 2, rect.top + rect.height / 2); }
+  });
+  historyClear.addEventListener('click', () => { history = []; saveHistory(); renderHistory(); showToast('История очищена'); });
+
+  themeBtn.addEventListener('click', cycleTheme);
+  soundBtn.addEventListener('click', () => {
+    soundOn = !soundOn;
+    soundBtn.textContent = soundOn ? '🔊' : '🔇';
+    soundBtn.classList.toggle('active', !soundOn);
+    if (soundOn) playClick(700, 0.05, 'sine', 0.06);
+  });
+  soundBtn.classList.add('active');
+
+  checkOwnBtn.addEventListener('click', openModal);
+  modalClose.addEventListener('click', closeModal);
+  modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) closeModal(); });
+  modalCheck.addEventListener('click', checkOwnPassword);
+  ownPassword.addEventListener('keydown', (e) => { if (e.key === 'Enter') checkOwnPassword(); });
+
+  qrClose.addEventListener('click', closeQR);
+  qrOverlay.addEventListener('click', (e) => { if (e.target === qrOverlay) closeQR(); });
+
+  wordCountSlider.addEventListener('input', () => {
+    phraseWordCount = parseInt(wordCountSlider.value);
+    wordCountValue.textContent = phraseWordCount;
+    if (isPhraseMode && hasGeneratedOnce) generatePassword();
+  });
+  sepButtons.addEventListener('click', (e) => {
+    const btn = e.target.closest('.sep-btn');
+    if (!btn) return;
+    phraseSep = btn.dataset.sep;
+    sepButtons.querySelectorAll('.sep-btn').forEach(b => b.classList.toggle('active', b === btn));
+    if (isPhraseMode && hasGeneratedOnce) generatePassword();
+  });
+
+  /* ==================== АВТОСКРЫТИЕ ==================== */
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && currentPassword && !masked) {
+      masked = true;
+      eyeBtn.classList.add('active');
+      passwordEl.innerHTML = colorize(currentPassword);
+    }
+  });
+  window.addEventListener('blur', () => {
+    if (currentPassword && !masked) {
+      masked = true;
+      eyeBtn.classList.add('active');
+      passwordEl.innerHTML = colorize(currentPassword);
+    }
+  });
+
+  /* ==================== СТАРТ ==================== */
+  window.addEventListener('load', () => {
+    loadHistory();
+    themeBtn.textContent = THEME_ICONS.dark;
+  });
+</script>
+</body>
+</html>
