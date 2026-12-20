@@ -190,13 +190,13 @@
 
   .password-box { position: relative; background: var(--field-bg); -webkit-backdrop-filter: blur(14px) saturate(170%); backdrop-filter: blur(14px) saturate(170%); border: 1px solid var(--field-border); border-radius: 14px; padding: 18px 96px 18px 20px; margin-bottom: 12px; transition: border-color 0.2s, box-shadow 0.2s, background 0.5s ease; min-height: 62px; display: flex; align-items: center; box-shadow: inset 0 1px 0 var(--glass-hi); }
   .password-box:focus-within { border-color: var(--accent-2); }
-     #password { width: 100%; min-width: 0; background: transparent; border: none; outline: none; font-family: 'Consolas', 'Courier New', monospace; font-size: 1.15rem; letter-spacing: 0.5px; word-break: break-all; overflow-wrap: anywhere; line-height: 1.5; color: var(--text); transition: color 0.2s; }
+       #password { width: 100%; max-width: 100%; min-width: 0; overflow: hidden; background: transparent; border: none; outline: none; font-family: 'Consolas', 'Courier New', monospace; font-size: 1.15rem; letter-spacing: 0.5px; word-break: break-all; overflow-wrap: anywhere; line-height: 1.5; color: var(--text); transition: color 0.2s; }
   #password.placeholder { color: var(--text-dim); font-family: 'Segoe UI', system-ui, sans-serif; font-size: 0.95rem; font-style: italic; }
   .ch-upper { color: var(--ch-upper); font-weight: 600; }
   .ch-lower { color: var(--ch-lower); }
   .ch-num { color: var(--ch-num); font-weight: 600; }
   .ch-sym { color: var(--ch-sym); font-weight: 600; }
-  .masked { letter-spacing: 4px; }
+    .masked { letter-spacing: 4px; word-break: break-all; overflow-wrap: anywhere; white-space: normal; display: inline; min-width: 0; }
 
   .field-actions { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); display: flex; gap: 6px; }
   .icon-inline { background: color-mix(in srgb, var(--accent-2) 15%, transparent); border: 1px solid color-mix(in srgb, var(--accent-2) 40%, transparent); border-radius: 10px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--accent-1); transition: all 0.2s; }
@@ -377,7 +377,8 @@
     .preset { font-size: 0.72rem; padding: 7px 11px; }
 
     .password-box { padding: 14px 122px 14px 12px; min-height: 56px; }
-    #password { font-size: 0.98rem; line-height: 1.4; word-break: break-all; overflow-wrap: anywhere; }
+        #password { font-size: 0.98rem; line-height: 1.4; word-break: break-all; overflow-wrap: anywhere; max-width: 100%; min-width: 0; overflow: hidden; }
+    .masked { letter-spacing: 3px; word-break: break-all; overflow-wrap: anywhere; }
     .field-actions { right: 8px; gap: 4px; }
     .icon-inline { width: 32px; height: 32px; }
     .icon-inline svg { width: 15px; height: 15px; }
